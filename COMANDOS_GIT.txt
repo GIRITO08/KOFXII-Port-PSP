@@ -1,0 +1,59 @@
+========================================================================
+INSTRUCCIONES Y COMANDOS PARA SUBIR THE KING OF FIGHTERS-A 2012 PSP EDITION A GITHUB
+========================================================================
+
+IMPORTANTE ANTES DE SUBIR:
+- El archivo .gitignore ya excluye automaticamente el .obb, el .zip, logs y
+  archivos temporales para que NO se suban al repositorio de codigo.
+- El archivo KOF2012-PSP-Beta-1.0.zip (sin el .obb) se sube aparte en la
+  pestana "Releases" de GitHub.
+- Si quieres cambiar la captura del README, reemplaza:
+    subir\docs\screenshot.jpg
+  por la imagen que prefieras (manteniendo el mismo nombre screenshot.jpg).
+
+------------------------------------------------------------------------
+PASO 1: Crea un repositorio nuevo en GitHub
+------------------------------------------------------------------------
+1. Entra a https://github.com/new
+2. Ponle nombre (ejemplo: KOF2012-PSP-Port)
+3. Dejalo Public, SIN marcar "Add a README file" ni ".gitignore"
+4. Dale a "Create repository" y copia la URL (ej: https://github.com/GIRITO08/KOF2012-PSP-Port.git)
+
+------------------------------------------------------------------------
+PASO 2: Abre PowerShell en la carpeta "subir" y ejecuta estos comandos
+------------------------------------------------------------------------
+cd "d:\PROYECTOS\The King of Fighters 2012\subir"
+
+git init
+git branch -M main
+git add .
+git status
+git commit -m "Initial release: The King Of Fighters-A 2012 PSP Edition (Beta 1.0)"
+git remote add origin https://github.com/GIRITO08/KOFXII-Port-PSP.git
+git push -u origin main
+
+------------------------------------------------------------------------
+PASO 3: Crear el Tag y subir el Release (KOF2012-PSP-Beta-1.0.zip)
+------------------------------------------------------------------------
+1. En PowerShell (dentro de la misma carpeta "subir"):
+
+git tag -a v1.0-beta -m "The King Of Fighters-A 2012 PSP Edition Beta 1.0"
+git push origin v1.0-beta
+
+2. Entra a tu repositorio en GitHub -> "Releases" -> "Draft a new release"
+3. Choose a tag: selecciona "v1.0-beta"
+4. Release title: "The King Of Fighters-A 2012 PSP Edition - Beta 1.0"
+5. En la descripcion, copia y pega el contenido de:
+     subir\RELEASE_DESCRIPTION.md
+6. En "Attach binaries", arrastra y sube el archivo:
+     subir\KOF2012-PSP-Beta-1.0.zip
+7. Marca "Set as a pre-release" (opcional) y dale a "Publish release".
+
+------------------------------------------------------------------------
+PASO 4: Si despues haces cambios y quieres actualizar el repo
+------------------------------------------------------------------------
+cd "d:\PROYECTOS\The King of Fighters 2012\subir"
+git add .
+git commit -m "Descripcion del cambio"
+git push origin main
+========================================================================

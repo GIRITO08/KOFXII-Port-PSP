@@ -1,0 +1,12 @@
+# Ignorar archivos grandes, binarios de compilación y datos con copyright
+*.obb
+*.apk
+*.log
+*.LOG
+*.zip
+save_*
+psp_recomp/build/
+release/KOF2012/EBOOT.PBP
+release/KOF2012/data/
+release/KOF2012/assets/
+tools/__pycache__/
