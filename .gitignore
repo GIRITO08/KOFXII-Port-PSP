@@ -10,3 +10,6 @@ release/KOF2012/EBOOT.PBP
 release/KOF2012/data/
 release/KOF2012/assets/
 tools/__pycache__/
+
+COMANDOS_GIT.txt
+RELEASE_DESCRIPTION.md
